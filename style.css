@@ -85,7 +85,7 @@ nav a:hover, nav a[aria-current="location"] { background: var(--surface); color:
 }
 [data-theme="dark"] .hero { --copy: #ddddeb; --highlight: #db886e; }
 .hero-copy { padding: 40px 0 44px 6%; width: 55%; }
-.status, .portrait, .sticker, .portal, .featured button { border: 0; padding: 0; background: none; }
+.status, .sticker, .portal, .featured button { border: 0; padding: 0; background: none; }
 .status { display: inline-flex; align-items: center; min-height: 40px; gap: 11px; color: var(--copy); font-size: 14px; }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 5px #599a751a; background: #40916a; margin-left: 5px; transition: box-shadow .25s; }
 .status:hover .status-dot { box-shadow: 0 0 0 8px #599a7530; }
@@ -124,13 +124,9 @@ h1 svg { width: 111%; position: absolute; left: -6%; bottom: -.08em; color: var(
     repeating-linear-gradient(0deg,#fff3 0 6px,transparent 6px 12px),#ffdb9bc4;
   box-shadow: 0 1px 2px #4432251f;
 }
-.portrait { display: block; width: 100%; border-radius: 3px; overflow: hidden; }
-.portrait img { width: 100%; height: auto; transition: transform .4s var(--ease); }
-.portrait:hover img { transform: scale(1.045); }
+.photo .avatar { width: 100%; height: auto; border-radius: 3px; }
 .photo figcaption { text-align: center; padding: 11px 0 3px; color: #252438; font: bold italic 24px/1.1 Georgia, serif; letter-spacing: -.7px; }
 .spark { position: absolute; color: #fff3b6; width: 19%; right: 113%; top: 15%; }
-.quip { position: absolute; left: 50%; bottom: 87%; z-index: 2; transform: translateX(-50%) rotate(7deg); white-space: nowrap; background: var(--surface); color: var(--ink); font-size: 14px; padding: 7px 15px; border-radius: 16px 16px 16px 2px; box-shadow: 0 4px 14px #231c4320; pointer-events: none; }
-.quip:empty { display: none; }
 .sticker { position: absolute; right: -25%; bottom: 4px; width: 43%; aspect-ratio: 1; transform: rotate(19deg); border-radius: 50%; background: white; box-shadow: 0 3px 10px #38302d30; border: 3px solid white; touch-action: manipulation; }
 .sticker > * { display: block; width: 100%; height: auto; }
 .emoji-model { cursor: grab; touch-action: none; border-radius: 50%; }
@@ -156,8 +152,7 @@ h1 svg { width: 111%; position: absolute; left: -6%; bottom: -.08em; color: var(
 .featured button { position: relative; border-radius: 19px; overflow: hidden; text-align: left; background: var(--soft); color: white; }
 .featured img { width: 100%; aspect-ratio: 1.93; object-fit: cover; transition: transform .55s var(--ease); }
 .featured button:is(:hover, :focus-visible) img { transform: scale(1.04); }
-.featured span { position: absolute; inset: 40% 0 0; display: flex; gap: 6px; align-items: flex-end; padding: 15px 19px; background: linear-gradient(transparent,#100e20cc); font-size: 15px; font-weight: 500; }
-.featured small { font-size: 12px; margin-left: auto; padding-bottom: 1px; }
+.featured span { position: absolute; inset: auto 0 0; padding: 28px 18px 14px; text-align: right; background: linear-gradient(transparent, #100e20c9); font-size: 13px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 26px; overflow: hidden; }
 
 .section { margin-top: 92px; }
@@ -314,7 +309,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .photo { right: 12%; }
   .featured { gap: 13px; }
   .featured img { aspect-ratio: 1.6; }
-  .featured span { padding: 12px; font-size: 14px; }
   .interests-layout { grid-template-columns: 1fr; }
   .other-interests { grid-template: auto / 1fr 1fr; }
   .about-layout { gap: 48px; }
@@ -353,9 +347,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .featured button:first-child { grid-column: 1 / -1; }
   .featured img { aspect-ratio: 1.35; }
   .featured button:first-child img { aspect-ratio: 2.3; }
-  .featured span { padding: 10px; font-size: 13px; line-height: 1.45; }
-  .featured button:not(:first-child) span { flex-direction: column-reverse; align-items: start; justify-content: end; gap: 0; inset: 26% 0 0; }
-  .featured button:not(:first-child) small { margin-left: 0; }
+  .featured span { padding: 21px 12px 9px; font-size: 12px; }
   .card { border-radius: 22px; }
   .section { margin-top: 82px; }
   .about-section { padding-block: 36px; }
@@ -416,7 +408,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .wrap { width: calc(100% - 28px); }
   nav a { padding-inline: 13px; }
   .hero-actions .button { padding-inline: 10px; gap: 6px; }
-  .featured span { font-size: 12px; }
   .anonymous-message { padding: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -136,7 +136,7 @@ function displayPhoto(index) {
   lightboxImage.src = button.dataset.src;
   lightboxImage.alt = button.querySelector('img').alt;
   document.querySelector('.lightbox-category').textContent = button.dataset.category;
-  document.querySelector('.lightbox-caption').textContent = button.getAttribute('aria-label').replace('查看大图：', '');
+  document.querySelector('.lightbox-caption').textContent = button.getAttribute('aria-label')?.replace('查看大图：', '') ?? '';
   document.querySelector('.lightbox-counter').textContent = `${currentPhoto + 1} / ${visiblePhotos.length}`;
 }
 function openPhotos(photos, index) {
@@ -278,17 +278,9 @@ function shuffleLine(element, lines) {
 const statusText = document.querySelector('.status-text');
 document.querySelector('.status').addEventListener('click', () => {
   shuffleLine(statusText, [
-    '备战高考中（松弛版）', '正在 Minecraft 里进行违章建筑',
+    '正在 Minecraft 里进行违章建筑',
     '菠萝派和巧克力爱好者', '今天也有在认真学习……大概'
   ]);
-});
-
-const quip = document.querySelector('.quip');
-let quipTimer;
-document.querySelector('.portrait').addEventListener('click', () => {
-  shuffleLine(quip, ['别戳啦，在学了！', '菠萝派分你一半。', '再打一把就下线。', 'Ciallo～ 🍟']);
-  clearTimeout(quipTimer);
-  quipTimer = setTimeout(() => { quip.textContent = ''; }, 2800);
 });
 
 const sticker = document.querySelector('.sticker');
