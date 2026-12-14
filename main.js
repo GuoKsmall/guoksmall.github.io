@@ -1,5 +1,5 @@
-
 // Keep native details semantics, and let CSS animate the content before closing it.
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const gallery = document.querySelector('.gallery-disclosure');
 const gallerySummary = gallery.querySelector('summary');
 const galleryContent = gallery.querySelector('.gallery-content');
@@ -16,6 +16,7 @@ gallerySummary.addEventListener('click', event => {
   gallery.dataset.expanded = String(expand);
   gallerySummary.setAttribute('aria-expanded', String(expand));
   galleryContent.inert = !expand;
+  if (!expand && (reducedMotion.matches || !galleryContent.getBoundingClientRect().height)) gallery.open = false;
 });
 galleryContent.addEventListener('transitionend', event => {
   if (event.target === galleryContent && event.propertyName === 'grid-template-rows' && gallery.dataset.expanded === 'false') gallery.open = false;
@@ -49,7 +50,7 @@ document.addEventListener('click', event => {
     else item.removeAttribute('aria-current');
   });
   function step(now) {
-    const progress = Math.min(1, (now - started) / duration);
+    const progress = reducedMotion.matches ? 1 : Math.min(1, (now - started) / duration);
     const eased = progress < .5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
     const destination = Math.max(0, Math.min(target.getBoundingClientRect().top + window.scrollY - padding, document.documentElement.scrollHeight - window.innerHeight));
     window.scrollTo({ top: from + (destination - from) * eased, behavior: 'instant' });
@@ -110,13 +111,22 @@ updateThemeButton();
 
 const memories = [...document.querySelectorAll('.memory')];
 const filterButtons = [...document.querySelectorAll('.filters button')];
-filterButtons.forEach(button => button.addEventListener('click', () => {
+function showCategory(button) {
   filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   memories.forEach(item => { item.hidden = button.dataset.filter !== 'all' && item.dataset.category !== button.dataset.filter; });
   document.querySelector('.convention-note').hidden = !['all', '漫展'].includes(button.dataset.filter);
-  document.querySelector('.gallery-count').textContent = `正在展示 ${memories.filter(item => !item.hidden).length} 张切片`;
-}));
+  document.querySelector('.gallery-count').textContent = `正在展示 ${memories.filter(item => !item.hidden).length} 张照片`;
+}
+filterButtons.forEach(button => button.addEventListener('click', () => showCategory(button)));
+gallery.addEventListener('toggle', () => {
+  if (!gallery.open) showCategory(filterButtons[0]);
+});
 
+const featured = [...document.querySelectorAll('.featured button')];
+const highlights = featured.map(button => {
+  const src = button.querySelector('img').getAttribute('src');
+  return gallery.querySelector(`.memory-open[data-src="${src}"]`);
+});
 const lightbox = document.querySelector('.lightbox');
 const lightboxImage = document.querySelector('.lightbox-image');
 let currentPhoto = 0, visiblePhotos = [];
@@ -126,12 +136,18 @@ function displayPhoto(index) {
   lightboxImage.src = button.dataset.src;
   lightboxImage.alt = button.querySelector('img').alt;
   document.querySelector('.lightbox-category').textContent = button.dataset.category;
+  document.querySelector('.lightbox-caption').textContent = button.getAttribute('aria-label').replace('查看大图：', '');
   document.querySelector('.lightbox-counter').textContent = `${currentPhoto + 1} / ${visiblePhotos.length}`;
 }
-document.querySelectorAll('.memory-open').forEach(button => button.addEventListener('click', () => {
-  visiblePhotos = memories.filter(item => !item.hidden).map(item => item.querySelector('.memory-open'));
-  displayPhoto(visiblePhotos.indexOf(button));
+function openPhotos(photos, index) {
+  visiblePhotos = photos;
+  displayPhoto(index);
   lightbox.showModal();
+}
+featured.forEach((button, index) => button.addEventListener('click', () => openPhotos(highlights, index)));
+gallery.querySelectorAll('.memory-open').forEach(button => button.addEventListener('click', () => {
+  const photos = memories.filter(item => !item.hidden).map(item => item.querySelector('.memory-open'));
+  openPhotos(photos, photos.indexOf(button));
 }));
 document.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
 document.querySelector('.lightbox-prev').addEventListener('click', () => displayPhoto(currentPhoto - 1));
@@ -155,7 +171,7 @@ fragmentTrigger.addEventListener('click', async () => {
   const expanded = fragmentTrigger.getAttribute('aria-expanded') !== 'true';
   const outgoing = fragmentPanels[expanded ? 0 : 1];
   const incoming = fragmentPanels[expanded ? 1 : 0];
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const skipMotion = reducedMotion.matches || !Intl.Segmenter;
   const animations = [];
   const dust = document.createElement('div');
   dust.className = 'fragment-dust';
@@ -164,7 +180,7 @@ fragmentTrigger.addEventListener('click', async () => {
   fragmentTrigger.setAttribute('aria-disabled', 'true');
   fragments.setAttribute('aria-busy', 'true');
   try {
-    if (!reducedMotion) {
+    if (!skipMotion) {
       fragments.append(dust);
       const bounds = dust.getBoundingClientRect();
       const origin = { x: 10 + Math.random() * (bounds.width - 20), y: 32 + Math.random() * outgoing.offsetHeight };
@@ -239,7 +255,7 @@ fragmentTrigger.addEventListener('click', async () => {
     incoming.inert = false;
     fragmentTrigger.setAttribute('aria-expanded', String(expanded));
     try {
-      if (!reducedMotion) {
+      if (!skipMotion) {
         const lines = [...incoming.querySelectorAll('p')].map((line, index) => line.animate([
           { opacity: 0, transform: 'translateY(12px)' },
           { opacity: 1, transform: 'translateY(0)' }
@@ -253,3 +269,62 @@ fragmentTrigger.addEventListener('click', async () => {
     }
   }
 });
+
+// Small surprises on the photo and contact illustration.
+function shuffleLine(element, lines) {
+  const options = lines.filter(line => line !== element.textContent);
+  element.textContent = options[Math.floor(Math.random() * options.length)];
+}
+const statusText = document.querySelector('.status-text');
+document.querySelector('.status').addEventListener('click', () => {
+  shuffleLine(statusText, [
+    '备战高考中（松弛版）', '正在 Minecraft 里进行违章建筑',
+    '菠萝派和巧克力爱好者', '今天也有在认真学习……大概'
+  ]);
+});
+
+const quip = document.querySelector('.quip');
+let quipTimer;
+document.querySelector('.portrait').addEventListener('click', () => {
+  shuffleLine(quip, ['别戳啦，在学了！', '菠萝派分你一半。', '再打一把就下线。', 'Ciallo～ 🍟']);
+  clearTimeout(quipTimer);
+  quipTimer = setTimeout(() => { quip.textContent = ''; }, 2800);
+});
+
+const sticker = document.querySelector('.sticker');
+let lastTap = -Infinity, grinTimer;
+sticker.addEventListener('click', event => {
+  if (event.detail === 0 || event.timeStamp - lastTap < 450) {
+    sticker.classList.add('happy');
+    clearTimeout(grinTimer);
+    grinTimer = setTimeout(() => sticker.classList.remove('happy'), 1700);
+  }
+  lastTap = event.timeStamp;
+});
+
+const portal = document.querySelector('.portal');
+const traveller = portal.querySelector('.traveller');
+portal.addEventListener('click', () => {
+  traveller.getAnimations().forEach(animation => animation.cancel());
+  traveller.animate(reducedMotion.matches ? [
+    { opacity: 1 }, { opacity: 1 }
+  ] : [
+    { transform: 'translate(-160%, 90%) scale(0)', opacity: 0 },
+    { transform: 'translate(-140%, 20%) scale(.8)', opacity: 1 },
+    { transform: 'translate(0, -40%) scale(1.1)', opacity: 1 },
+    { transform: 'translate(140%, 20%) scale(.8)', opacity: 1 },
+    { transform: 'translate(160%, 90%) scale(0)', opacity: 0 }
+  ], { duration: 950, easing: 'ease-in-out' });
+});
+
+// Keep the game cards legible when an external icon CDN is unavailable.
+for (const icon of document.querySelectorAll('.official-icon')) {
+  const fallback = () => {
+    const mark = document.createElement('span');
+    mark.setAttribute('aria-hidden', 'true');
+    mark.textContent = icon.closest('.game-link').dataset.symbol;
+    icon.replaceWith(mark);
+  };
+  if (icon.complete && !icon.naturalWidth) fallback();
+  else icon.addEventListener('error', fallback, { once: true });
+}

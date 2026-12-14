@@ -1,5 +1,8 @@
 .sky-card {
-  display: flex;
+  --wash-start: #e5e8fc;
+  --wash-mid: #f4eff7;
+  --wash-end: #fcf1edee;
+  --glow: #fce1dcb8;
   --sky-top: #101b39;
   --sky-mid: #344566;
   --sky-horizon: #b9c1d1;
@@ -10,30 +13,54 @@
   --celestial-x: 50%;
   --celestial-y: 60px;
 }
-.sky-scene { position: relative; min-height: 300px; flex: 1; isolation: isolate; overflow: hidden; color: #fff; }
-.world { position: absolute; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; background: linear-gradient(var(--sky-top), var(--sky-mid) 65%, var(--sky-horizon)); }
-.sky-scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 45%, #1123388c); pointer-events: none; z-index: -1; }
-.stars { position: absolute; inset: 0; opacity: var(--star-opacity); }
+[data-theme="dark"] .sky-card {
+  --wash-start: #1c233d;
+  --wash-mid: #272843;
+  --wash-end: #31263dee;
+  --glow: #573c594d;
+}
+.sky-card.birthday { --glow: #f5a5cc70; }
+.world {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(176deg, var(--sky-top), var(--sky-mid) 46%, var(--sky-horizon) 84%);
+}
+.world::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 12% 100%, var(--glow), transparent 43%),
+    linear-gradient(97deg, var(--wash-start), var(--wash-mid) 31%, var(--wash-end) 43%, transparent 74%);
+}
+.stars { position: absolute; inset: 0 0 30% 32%; opacity: var(--star-opacity); }
 .stars i { position: absolute; width: var(--star-size, 1px); height: var(--star-size, 1px); background: #e0f1f8; box-shadow: 0 0 3px #d6edf633; }
 .stars .cross-star { box-shadow: 0 -2px #d6edf644, 0 2px #d6edf644, 2px 0 #d6edf644, -2px 0 #d6edf644; }
-.celestial { position: absolute; left: var(--celestial-x); top: var(--celestial-y); width: 96px; height: 96px; transform: translate(-50%, -50%); mix-blend-mode: screen; image-rendering: pixelated; transition: left 1s linear, top 1s linear; }
+.celestial { position: absolute; left: calc(86% + var(--celestial-x) * .11); top: var(--celestial-y); width: 110px; height: 110px; transform: translate(-50%, -50%); mix-blend-mode: screen; image-rendering: pixelated; transition: left 1s linear, top 1s linear; }
 .sun, .moon { width: 100%; height: 100%; }
 .sun { background: url('assets/minecraft-sun.png') center/100% 100%; display: none; }
 .moon { background: url('assets/minecraft-moon_phases.png') 0 0/400% 200%; }
 .sky-card[data-period="day"] .sun { display: block; }
 .sky-card[data-period="day"] .moon { display: none; }
-.clouds { position: absolute; inset: 0; opacity: var(--cloud-opacity); }
+.clouds { position: absolute; inset: 0 0 0 50%; opacity: var(--cloud-opacity); }
 .cloud { position: absolute; width: 100px; height: 16px; background: #f8faf1; box-shadow: 24px -16px #f8faf1, 56px -16px #f8faf1, 80px 0 #f8faf1, 24px 16px #eef0e7; animation: drift 30s ease-in-out infinite alternate; }
-.cloud:nth-child(1) { left: -4%; top: 100px; scale: .35; }
-.cloud:nth-child(2) { right: 15%; top: 75px; scale: .45; animation-delay: -12s; }
-.cloud:nth-child(3) { left: 48%; top: 140px; scale: .25; animation-delay: -20s; }
-.hills { position: absolute; bottom: -1px; left: 0; width: 100%; height: 130px; image-rendering: pixelated; }
+.cloud:nth-child(1) { left: 3%; top: 136px; scale: .35; }
+.cloud:nth-child(2) { right: 9%; top: 180px; scale: .45; animation-delay: -12s; }
+.cloud:nth-child(3) { left: 26%; top: 48px; scale: .25; animation-delay: -20s; }
+.hills { position: absolute; bottom: -1px; left: 35%; width: 65%; height: 137px; image-rendering: pixelated; }
 .far-hill { fill: var(--mountain-far); }
 .near-hill { fill: var(--mountain-near); }
-.tree { fill: var(--sky-top); }
-.sky-caption { position: absolute; left: 22px; right: 22px; bottom: 18px; display: flex; flex-direction: column; gap: 4px; }
-.world-clock { font: 17px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .8px; }
+.tree { fill: color-mix(in srgb, var(--sky-top) 70%, #182451); }
+.world-clock { position: absolute; right: 26px; bottom: 17px; color: white; font: 14px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .8px; text-shadow: 0 1px 4px #142548; }
 @keyframes drift { to { transform: translateX(24px); } }
-@media (max-width: 1000px) { .sky-caption { left: 17px; right: 17px; } }
-@media (max-width: 720px) { .sky-scene { min-height: 260px; } .sky-caption { left: 21px; right: 21px; } }
+@media (max-width: 720px) {
+  .world { background: linear-gradient(var(--sky-top) 44%, var(--sky-mid) 70%, var(--sky-horizon) 92%); }
+  .world::after { background: radial-gradient(ellipse at 0 20%, var(--glow), transparent 50%), linear-gradient(var(--wash-start), var(--wash-mid) 27%, var(--wash-end) 44%, transparent 71%); }
+  .stars, .clouds { inset: 46% 0 0; }
+  .hills { width: 100%; height: 98px; left: 0; }
+  .celestial { top: calc(55% + var(--celestial-y) * .5); left: calc(81% + var(--celestial-x) * .12); width: 82px; height: 82px; }
+  .world-clock { font-size: 12px; bottom: 12px; right: 16px; }
+}
 @media (prefers-reduced-motion: reduce) { .cloud { animation: none; } .celestial { transition: none; } }

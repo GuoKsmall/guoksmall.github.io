@@ -10,7 +10,7 @@ const element = () => ({
   hasAttribute(name) { return name in this.attributes; }
 });
 const summary = element();
-const content = { ...element(), getBoundingClientRect: () => ({ height: 0 }) };
+const content = { ...element(), getBoundingClientRect: () => ({ height: 230 }) };
 const gallery = { open: false, dataset: {}, querySelector: selector => selector === 'summary' ? summary : content };
 const targets = Object.fromEntries(['about', 'contact'].map((id, index) => [id, {
   ...element(), getBoundingClientRect: () => ({ top: 1400 + index * 2000 - window.scrollY }),
@@ -26,7 +26,9 @@ let now = 0, nextFrame = 0;
 const frames = new Map();
 const window = { ...element(), scrollY: 0, innerHeight: 800, scrollTo({ top }) { this.scrollY = top; } };
 const location = { hash: '' };
+const motion = { matches: false };
 const context = {
+  matchMedia: () => motion,
   document, window, location,
   getComputedStyle: () => ({ scrollPaddingTop: '120px' }),
   performance: { now: () => now },
@@ -59,6 +61,11 @@ toggle();
 transitionEnd();
 assert.equal(gallery.open, false);
 assert.equal(summary.attributes['aria-expanded'], 'false');
+motion.matches = true;
+toggle();
+toggle();
+assert.equal(gallery.open, false, 'Reduced motion must close without a transition event');
+motion.matches = false;
 
 const click = (id, options = {}) => document.listeners.click({
   target: { closest: () => navigation.find(link => link.hash === '#' + id) },

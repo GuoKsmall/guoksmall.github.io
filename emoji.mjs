@@ -175,7 +175,7 @@ async function createEmoji() {
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
     velocityX = velocityY = 0;
     canvas.setPointerCapture(event.pointerId);
-    canvas.focus({ preventScroll: true });
+    canvas.parentElement.focus({ preventScroll: true });
   });
   canvas.addEventListener('pointermove', event => {
     if (!drag || event.pointerId !== drag.id) return;
@@ -196,7 +196,7 @@ async function createEmoji() {
   canvas.addEventListener('pointerup', release);
   canvas.addEventListener('pointercancel', release);
   canvas.addEventListener('lostpointercapture', release);
-  canvas.addEventListener('keydown', event => {
+  canvas.parentElement.addEventListener('keydown', event => {
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home'].includes(event.key)) return;
     event.preventDefault();
     velocityX = velocityY = 0;

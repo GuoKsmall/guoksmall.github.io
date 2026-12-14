@@ -18,6 +18,14 @@ for (const [, resource] of resources) {
 }
 const categories = [...html.matchAll(/<figure class="memory[^"]*" data-category="([^"]+)"/g)].map(match => match[1]);
 assert.equal(categories.length, 15);
+const photos = [...html.matchAll(/class="memory-open"[^>]*data-src="([^"]+)"/g)].map(match => match[1]);
+const preview = html.split('<div class="featured">')[1].split('</div>')[0];
+const highlights = [...preview.matchAll(/<img src="([^"]+)"/g)].map(match => match[1]);
+assert.equal(new Set(photos).size, categories.length);
+assert.equal(highlights.length, 3);
+assert.equal(new Set(highlights).size, 3);
+for (const src of highlights) assert(photos.includes(src), 'Preview missing from gallery: ' + src);
+assert(html.includes('查看全部 ' + photos.length + ' 张'));
 assert.match(html, /<details class="gallery-disclosure">/);
 for (const [, category, count] of html.matchAll(/data-filter="([^"]+)"[^>]*>[^<]+<small>(\d+)<\/small>/g)) {
   assert.equal(category === 'all' ? categories.length : categories.filter(value => value === category).length, Number(count));
