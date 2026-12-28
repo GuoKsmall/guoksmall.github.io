@@ -36,7 +36,7 @@ const context = {
   requestAnimationFrame(callback) { frames.set(++nextFrame, callback); return nextFrame; },
   cancelAnimationFrame(id) { frames.delete(id); }
 };
-const source = readFileSync(new URL('./main.js', import.meta.url), 'utf8').split('const themeToggle =')[0];
+const source = readFileSync(new URL('./main.js', import.meta.url), 'utf8').split('const memories =')[0];
 vm.runInNewContext(source, context);
 const tick = time => {
   now = time;
@@ -94,8 +94,7 @@ assert.equal(window.scrollY, 1280, 'A new navigation must replace the prior dest
 console.log('Passed: accordion reversal, delayed close, focus, intermediate scroll positions, cancellation, and repeated navigation.');
 
 // Check both theme directions, rapid clicks, and browser/storage fallbacks.
-const themeSource = 'const themeToggle =' + readFileSync(new URL('./main.js', import.meta.url), 'utf8')
-  .split('const themeToggle =')[1].split('const memories =')[0];
+const themeSource = readFileSync(new URL('./theme.js', import.meta.url), 'utf8');
 for (const mode of ['animated', 'unsupported', 'reduced', 'storage-failure', 'skipped']) {
   const button = { ...element(), getBoundingClientRect: () => ({ left: 330, top: 16, width: 32, height: 32 }) };
   const classes = new Set(), animations = [], saved = {}, meta = {};

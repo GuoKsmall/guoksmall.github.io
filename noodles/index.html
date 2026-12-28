@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guok 的全球泡面排行榜，从夯到拉分成五档。">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://guok.ink/noodles/">
+  <link rel="icon" href="../assets/avatar.png" type="image/png">
+  <title>全球泡面排行榜 · Guok</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('guok-theme')==='dark'?'dark':'light'}catch{}</script>
+  <link rel="stylesheet" href="../style.css?v=20261221-3">
+  <link rel="stylesheet" href="rankings.css?v=1">
+</head>
+<body class="noodles-page" id="top">
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header>
+    <div class="wrap noodle-nav">
+      <a class="brand" href="../" aria-label="Guok，回到首页">
+        <img src="../assets/avatar.png" alt="" width="36" height="36">
+        <span>Guok<span class="brand-dot">.</span></span>
+      </a>
+      <div class="noodle-nav-actions">
+        <button class="theme-toggle" type="button" aria-label="切换到深色模式" aria-pressed="false">
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 0 1 10.8 3.5a8.5 8.5 0 1 0 9.7 9.7Z"/></svg>
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+        </button>
+        <a class="button secondary small" href="../#about"><span aria-hidden="true">←</span> 关于我</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="noodle-hero" aria-labelledby="page-title">
+      <div class="noodle-hero-copy">
+        <p class="noodle-kicker">全球泡面排行榜</p>
+        <h1 id="page-title">从夯<span>到拉</span></h1>
+        <p class="noodle-intro">汤底、面条口感、回购意愿，一碗碗排进五档。</p>
+        <a class="noodle-jump" href="#rankings">看排行榜 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="noodle-rankings" id="rankings" aria-labelledby="ranking-title">
+      <div class="noodle-ranking-heading">
+        <h2 id="ranking-title">泡面分档</h2>
+        <p>以下是示例排名，正式榜单待更新。</p>
+      </div>
+      <ol class="noodle-tiers" role="list">
+        <li class="noodle-tier tier-best">
+          <div class="noodle-tier-label">
+            <h3>夯</h3>
+            <p>吃完就想囤货</p>
+          </div>
+          <ul class="noodle-entries" role="list">
+            <li>
+              <span class="noodle-origin">新加坡 · 汤面</span>
+              <strong>百胜厨 叻沙拉面</strong>
+              <p>椰香浓，叻沙香料足，粗面很挂汤。</p>
+            </li>
+            <li>
+              <span class="noodle-origin">韩国 · 拌面</span>
+              <strong>三养 奶油火鸡面</strong>
+              <p>甜辣酱裹着宽面，奶香把辣味收得刚好。</p>
+            </li>
+          </ul>
+        </li>
+        <li class="noodle-tier tier-top">
+          <div class="noodle-tier-label">
+            <h3>顶级</h3>
+            <p>值得再来一包</p>
+          </div>
+          <ul class="noodle-entries" role="list">
+            <li>
+              <span class="noodle-origin">韩国 · 汤面</span>
+              <strong>农心 辛拉面</strong>
+              <p>香菇辣汤配耐煮的粗面，加颗蛋就很满足。</p>
+            </li>
+            <li>
+              <span class="noodle-origin">印度尼西亚 · 拌面</span>
+              <strong>营多 原味捞面</strong>
+              <p>甜酱油和炸葱酥很搭，一包吃得有点快。</p>
+            </li>
+          </ul>
+        </li>
+        <li class="noodle-tier tier-good">
+          <div class="noodle-tier-label">
+            <h3>人上人</h3>
+            <p>偶尔会想起来</p>
+          </div>
+          <ul class="noodle-entries" role="list">
+            <li>
+              <span class="noodle-origin">日本 · 汤面</span>
+              <strong>日清 合味道海鲜味</strong>
+              <p>汤底咸鲜，杯里还能捞到软软的蛋粒。</p>
+            </li>
+            <li>
+              <span class="noodle-origin">中国 · 汤面</span>
+              <strong>康师傅 红烧牛肉面</strong>
+              <p>熟悉的红烧香，想喝浓汤的时候会想起它。</p>
+            </li>
+          </ul>
+        </li>
+        <li class="noodle-tier tier-average">
+          <div class="noodle-tier-label">
+            <h3>NPC</h3>
+            <p>吃得完，记不牢</p>
+          </div>
+          <ul class="noodle-entries" role="list">
+            <li>
+              <span class="noodle-origin">中国 · 汤面</span>
+              <strong>统一 鲜虾鱼板面</strong>
+              <p>汤味清淡，想吃清口一点时可以选它。</p>
+            </li>
+          </ul>
+        </li>
+        <li class="noodle-tier tier-last">
+          <div class="noodle-tier-label">
+            <h3>拉完了</h3>
+            <p>尝一次就够了</p>
+          </div>
+          <ul class="noodle-entries" role="list">
+            <li>
+              <span class="noodle-origin">韩国 · 拌面</span>
+              <strong>三养 双倍辣火鸡面</strong>
+              <p>辣度压过了酱香，吃到一半只想找水。</p>
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand footer-brand" href="../" aria-label="Guok，回到首页">Guok<span class="brand-dot">.</span></a>
+      <a class="back-top" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+  <script src="../theme.js?v=1" defer></script>
+</body>
+</html>

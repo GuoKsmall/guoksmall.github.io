@@ -183,6 +183,13 @@ h1 svg { width: 111%; position: absolute; left: -6%; bottom: -.08em; color: var(
 .fragment-panel { grid-area: 1 / 1; min-width: 0; }
 .fragment-panel[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
 .fragment-notes p { margin-bottom: 8px; }
+.noodle-link {
+  color: #245ec2;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+[data-theme="dark"] .noodle-link { color: #96bcff; }
+.noodle-link:hover { text-decoration-thickness: 2px; }
 .fragment-dust { position: absolute; inset: -32px -10px -140px; z-index: 1; overflow: clip; pointer-events: none; }
 .fragment-particle { position: absolute; white-space: pre; }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
